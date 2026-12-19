@@ -73,6 +73,22 @@ side is (at most one side is active). For a two-sided bound of a variable, the s
 `zU − zL`. An equality has no preferred side: `c(x) = 0` and `-c(x) = 0` have opposite
 multipliers.
 
+"Signed" means of any real value. At an active **lower** bound, the dual is therefore `≥ 0`
+when this bound is the only finite one ([`SGN2`](#sgn2--an-inequality-has-a-nonnegative-multiplier-however-it-is-written)),
+and `≤ 0` when the constraint has two finite bounds, even if the upper one is never active:
+
+| Problem | Solution | Dual |
+| :--- | :--- | :--- |
+| `min (x+1)²`, `x ≥ 0` | `x = 0` | `2` |
+| `min (x+1)²`, `0 ≤ x ≤ 1` | `x = 0` | `−2` |
+| `min (x−2)²`, `0 ≤ x ≤ 1` | `x = 1` | `2` |
+| `min (x−2)²`, `x = 1` | `x = 1` | `2` |
+
+**Merged bounds.** When a package merges several declarations into one constraint (`u ≥ 0` and
+`u ≤ 1`, two labels on the same component), the bounds that count are those of the merged
+constraint: here it has two finite bounds, and both labels give its one signed dual.
+Declarations that are not merged keep one dual each. The package documents what it merges.
+
 **Why.** An equality has no sign condition, so its multiplier keeps the sign of the
 stationarity above, which is also the sign of the costate of the dynamics (an equality).
 For a two-sided constraint, the signed value says which side is active, with a single number
@@ -98,7 +114,21 @@ maximisation (`p⁰ = +1`). A constraint is adjoined normalised as `g ≥ 0` on 
 its dual, in the solution, is `μ` for a constraint with a single bound
 ([`SGN2`](#sgn2--an-inequality-has-a-nonnegative-multiplier-however-it-is-written)), `−μ`
 or `+μ` on the lower or upper side of an equality or a two-sided constraint
-([`SGN3`](#sgn3--equalities-and-two-sided-constraints-carry-a-signed-multiplier)).
+([`SGN3`](#sgn3--equalities-and-two-sided-constraints-carry-a-signed-multiplier)). A two-sided
+constraint `l ≤ c ≤ u` of signed dual `y` thus enters `H` as `y⁺ (u − c) + y⁻ (c − l)`, with
+`y⁺ = max(y, 0)` and `y⁻ = max(−y, 0)`, which is `−y c` up to a constant.
+
+Constraints on the state at given times (initial, final or interior) are adjoined in the same
+way, normalised as `b ≥ 0` with a multiplier `ν ≥ 0`, to the endpoint function
+
+```math
+G = p^0\,g + \nu \cdot b, \qquad
+p(t_f) = \frac{\partial G}{\partial x(t_f)}, \qquad
+p(t_0) = -\frac{\partial G}{\partial x(t_0)}, \qquad
+p(\tau^+) - p(\tau^-) = -\frac{\partial G}{\partial x(\tau)},
+```
+
+where `g` is the Mayer cost and `τ` an interior time.
 
 **Why.** `p⁰ℓ` is the same for `min ∫ℓ` (`p⁰ = −1`) and for `max ∫(−ℓ)` (`p⁰ = +1`), so the
 control, the costate and the multipliers are the same, as [`SGN1`](#sgn1--min-f-and-max--f-have-the-same-multipliers)
