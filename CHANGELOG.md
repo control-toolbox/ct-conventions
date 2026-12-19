@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 🛠 Enhancements
+
+- `SGN3`, in [`rules/signs.md`](rules/signs.md): "signed" means of any real value, with
+  examples; the bounds that count are those of the constraint after merging. Origin: the
+  solutions of OptimalControlModels.jl 0.4 (control-toolbox/OptimalControlModels.jl#114).
+- `SGN4`, in [`rules/signs.md`](rules/signs.md): the term of a two-sided constraint in `H`,
+  and the endpoint function `G` of the constraints at given times, with the transversality
+  conditions and the jump of the costate.
+
+### ✅ Compatibility
+
+- **No breaking changes**: no sign changes and no rule identifier changes. See
+  [BREAKING.md](BREAKING.md).
+
 ## [0.15.0] - 2026-11-22
 
 ### 🛠 Enhancements
