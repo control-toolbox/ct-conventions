@@ -135,6 +135,13 @@ control, the costate and the multipliers are the same, as [`SGN1`](#sgn1--min-f-
 requires for the direct method. The other choice (`p⁰ = −1` always, `H` minimised for a
 maximisation) makes the costate and the multipliers change sign with the sense.
 
+A single-sided inequality is adjoined as `c ≥ 0`, and not as `c ≤ 0` as is usual in
+optimisation, because of the (unfortunate but standard) convention of the Pontryagin
+*maximum* principle: `H` is maximised instead of minimised, and a constraint of a
+maximisation enters with a plus sign and a nonnegative multiplier when it is written `≥ 0`.
+This is only about how a constraint is adjoined: the user writes it either way, with the
+same dual ([`SGN2`](#sgn2--an-inequality-has-a-nonnegative-multiplier-however-it-is-written)).
+
 **Check.** `exact` (to be tooled): a test computes the same extremal for `min ∫ℓ` and
 `max ∫(−ℓ)` and compares the costate and the multipliers.
 
