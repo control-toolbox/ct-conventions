@@ -14,7 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   solutions of OptimalControlModels.jl 0.4 (control-toolbox/OptimalControlModels.jl#114).
 - `SGN4`, in [`rules/signs.md`](rules/signs.md): the term of a two-sided constraint in `H`,
   and the endpoint function `G` of the constraints at given times, with the transversality
-  conditions and the jump of the costate.
+  conditions and the jump of the costate. Its "Why" says why an inequality is adjoined
+  as `c ≥ 0`.
 
 ### ✅ Compatibility
 
